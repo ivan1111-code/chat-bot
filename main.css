@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background: #1a1a1a;
+}
+
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+#chatbot-section {
+    background: rgb(66, 66, 66);
+    height: 100%;
+    max-height: 600px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+#message-section {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    background: #2a2a2a;
+    display: flex;
+    flex-direction: column;
+}
+
+#messages-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100%;
+    gap: 6px;
+}
+
+.message-user, .message-bot {
+    max-width: 85%;
+    padding: 8px 14px;
+    border-radius: 12px;
+    word-wrap: break-word;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: slideIn 0.3s ease-out;
+}
+
+.message-user {
+    background: rgb(219, 228, 82);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    color: #000;
+}
+
+.message-bot {
+    background: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    color: #000;
+}
+
+.message-user p, .message-bot p {
+    margin: 0;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#typing-indicator {
+    background: white;
+    align-self: flex-start;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border-bottom-left-radius: 4px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+}
+
+#typing-indicator .dot {
+    width: 6px;
+    height: 6px;
+    background: #666;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+#typing-indicator .dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+#typing-indicator .dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+    30% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+#user-text-section {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: #3a3a3a;
+    flex-shrink: 0;
+}
+
+#user-text {
+    flex: 1;
+    height: 40px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #4a4a4a;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+#user-text::placeholder {
+    color: #999;
+}
+
+#user-text:focus {
+    background: #555;
+}
+
+#user-send-button {
+    width: 50px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: #666;
+    cursor: not-allowed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+#user-send-button:not(:disabled) {
+    background: rgb(219, 228, 82);
+    cursor: pointer;
+}
+
+#user-send-button:not(:disabled):hover {
+    transform: scale(1.05);
+}
+
+#user-send-img {
+    width: 20px;
+    height: 20px;
+    stroke: #666;
+}
+
+#user-send-button:not(:disabled) #user-send-img {
+    stroke: #000;
+}
+
+#message-section::-webkit-scrollbar {
+    width: 4px;
+}
+
+#message-section::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+#message-section::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 2px;
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 0;
+    }
+    #chatbot-section {
+        max-height: 100vh;
+        border-radius: 0;
+    }
+    #message-section {
+        padding: 8px;
+    }
+    .message-user, .message-bot {
+        font-size: 12px;
+        padding: 6px 10px;
+        max-width: 90%;
+    }
+    #user-text {
+        font-size: 13px;
+        height: 36px;
+    }
+    #user-send-button {
+        width: 44px;
+        height: 36px;
+    }
+}
